@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AAF Budget System - Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #0f172a, #581c87, #0f172a);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      border-radius: 10px;
+      padding: 30px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .card h2 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .card p.description {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #7c3aed;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background-color: #a78bfa;
+    }
+
+    .credentials {
+      background: #f1f5f9;
+      color: #333;
+      padding: 10px;
+      margin-top: 20px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .credentials strong {
+      display: inline-block;
+      width: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>AAF Budget System</h2>
+    <p class="description">Enter your credentials to access the system</p>
+
+      
+  {# Display error message if present #}
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+  {% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+  {% endif %}
+
+
+ 
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  
+  <div class="form-group">
+    <label for="sub_head">Sub head</label>
+    <input type="text"
+           name="sub_head"
+           id="sub_head"
+           placeholder="Enter sub‑head"
+           value="{{ sub_head|default_if_none:'' }}"
+           required />
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description</label>
+    <input type="text"
+           name="description"
+           id="description"
+           placeholder="Enter description"
+           value="{{ description|default_if_none:'' }}"
+           required />
+  </div>
+
+  <div class="form-group">
+    <label for="amount">Amount</label>
+    <input type="number"
+           name="amount"
+           id="amount"
+           placeholder="Enter amount"
+           value="{{ amount|default_if_none:'' }}"
+           required />
+  </div>
+
+  <div class="form-group">
+    <label for="proposal_date">Date</label>
+    <input type="date"
+           name="date"
+           id="proposal_date"
+           value="{{ proposal_date|default_if_none:'' }}"
+           required />
+  </div>
+
+  <div class="form-group">
+  <label for="monitor">Select Department</label>
+  <select name="monitor" id="monitor" required>
+    <option value="" disabled selected>Select a department</option>
+    {% for monitor in monitors %}
+      <option value="{{ monitor.id }}">{{ monitor.department }} ({{ monitor.user.username }})</option>
+    {% endfor %}
+  </select>
+</div>
+
+
+  <button type="submit">Submit Proposal</button>
+</form>
+
+
+
+
+  </div>
+
+</body>
+</html>

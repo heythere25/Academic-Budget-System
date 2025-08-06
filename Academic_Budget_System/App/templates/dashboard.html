@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AAF Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .dashboard-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #1e293b;
+      color: white;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      text-decoration: none;
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .top-bar {
+      margin-bottom: 20px;
+    }
+
+    .trigger-btn {
+      background-color: #6366f1;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>AAF Menu</h2>
+      <a href="#"> Dashboard</a>
+      <a href="#">Proposals</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <div class="top-bar">
+        <button class="trigger-btn">☰ Sidebar Trigger</button>
+      </div>
+
+      <!-- Conditional Dashboard -->
+      <!-- Change below between Admin and Department as needed -->
+
+      <!-- Admin Dashboard -->
+      <div class="card">
+        <h3>Admin Dashboard</h3>
+        <p>Welcome, Admin! Here you can manage departments, review proposals, and monitor budgets.</p>
+      </div>
+
+      <!-- Department Dashboard -->
+      <!-- Uncomment if you want Department view instead -->
+      <!--
+      <div class="card">
+        <h3>Department Dashboard</h3>
+        <p>Welcome to your department's dashboard. Track spending, submit proposals, and view allocations.</p>
+      </div>
+      -->
+
+    </div>
+  </div>
+
+</body>
+</html>
